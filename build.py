@@ -40,8 +40,6 @@ init = (HERE / 'bootstrap.sh').read_text(encoding='utf-8')
 init = init.replace('@@APP@@', base64.b64encode(gzip.compress(app, mtime=0)).decode())
 init = init.replace('@@VERSION@@', hashlib.sha256(app).hexdigest()[:12])
 assert len(init.encode()) < 16384
-parts = init.split('@@FS@@')
-assert len(parts) == 2
 nodes = []
 subnets = []
 for az in 'AB':
@@ -55,7 +53,7 @@ for az in 'AB':
                   MetadataOptions={'HttpTokens': 'required'},
                   NetworkInterfaces=[dict(DeviceIndex='0', AssociatePublicIpAddress=True,
                                           GroupSet=[ref('WebId')], SubnetId=subnet)],
-                  UserData={'Fn::Base64': {'Fn::Join': ['', [parts[0], fs, parts[1]]]}})})
+                  UserData={'Fn::Base64': {'Fn::Sub': init}})})
     resources[name]['DependsOn'] = ['MountA', 'MountB']
 
 elb = 'ElasticLoadBalancingV2::'

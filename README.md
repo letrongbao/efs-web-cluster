@@ -20,3 +20,11 @@ Template giữ outbound mặc định của AWS. Nhờ đó web có đường ra
 2. Trong CloudFormation, chọn Create stack và tải network.json. Đặt tên efs-web-network, điền Owner bằng bí danh dùng trong lab. Nếu đã có stack cùng dự án, xem Outputs và đối chiếu trước khi cập nhật. Phạm vi template gồm VPC, internet gateway, route, hai subnet và ba security group.
 3. Chờ CREATE_COMPLETE hoặc UPDATE_COMPLETE. Mở Outputs, dùng ID đối chiếu trong VPC Console. Nếu CloudFormation bị giới hạn, dùng VPC Console dựng từng tài nguyên theo sơ đồ, CIDR và bảng rule trên. Nếu quyền tạo tài nguyên cũng bị từ chối, lưu tên thao tác và thông báo lỗi.
 4. Kiểm tra hai subnet thuộc hai AZ khác nhau, cùng gắn route table có 0.0.0.0/0 tới IGW đã attach. Mở SG của EFS và đối chiếu nguồn rule 2049 với **ID** của SG web. Kiểm tra tag Project và Owner. Lưu ảnh VPC resource map, route/association, rule và tag với Account ID, Region và thời gian trong bộ minh chứng riêng.
+
+## Tuần 3 · Chờ DNS trước khi gắn EFS (21/12)
+
+Ở [lần chạy tuần 2](evidence/week-2/README.md), hai máy đã dùng hết lượt thử gắn EFS trước khi phân giải được tên miền. Trong [bootstrap.sh](bootstrap.sh), mỗi máy giờ kiểm tra [tên DNS của EFS](https://docs.aws.amazon.com/efs/latest/ug/mounting-fs-mount-cmd-dns-name.html) tối đa 30 lần. Mỗi lần tra IPv4 có giới hạn 5 giây, cách lần thử tiếp theo 10 giây. Khi có kết quả, máy mới bắt đầu tính 18 lượt thử gắn theo `/etc/fstab`.
+
+Nếu gặp lỗi, xem `/var/log/cloud-init-output.log` trên từng máy. Dòng `EFS DNS timeout` báo chưa phân giải được tên, `EFS mount failed` báo hết lượt gắn ổ. Nếu lệnh mount thành công nhưng `mountpoint` chưa xác nhận được `/srv/efs`, script dừng với `EFS mount not verified` để tránh ghi vào ổ cục bộ.
+
+Chạy `python3 -m unittest -v test_cluster.TestBootstrap` với Bash để mô phỏng các tình huống trên. Bài thử dùng lệnh giả lập, chưa kiểm chứng việc tự gắn lại sau reboot trên EC2. Khi dựng cụm, cần tạo lại template bằng `python3 build.py > cluster.json` theo [hướng dẫn triển khai](week-2.md).

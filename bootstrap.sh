@@ -2,13 +2,43 @@
 set -euo pipefail
 dnf install -y amazon-efs-utils
 mkdir -p /srv/efs
-echo '@@FS@@:/ /srv/efs efs _netdev,tls,noresvport 0 0' >> /etc/fstab
+fs_id='${Shared}'
+efs_dns="$fs_id.efs.${AWS::Region}.${AWS::URLSuffix}"
+echo "$fs_id:/ /srv/efs efs _netdev,tls,noresvport 0 0" >> /etc/fstab
 systemctl daemon-reload
-for n in {1..18}; do
-    mount /srv/efs && break
+
+# A new mount target can be available before its DNS record resolves.
+dns_limit=30
+for ((attempt=1; attempt<=dns_limit; attempt++)); do
+    if timeout 5s getent ahostsv4 "$efs_dns" >/dev/null; then
+        echo "EFS DNS ready: $efs_dns (attempt $attempt)"
+        break
+    fi
+    if (( attempt == dns_limit )); then
+        echo "EFS DNS timeout: $efs_dns after $attempt lookups" >&2
+        exit 1
+    fi
+    echo "Waiting for EFS DNS: $efs_dns (attempt $attempt)"
     sleep 10
 done
-mountpoint -q /srv/efs
+
+mount_limit=18
+for ((attempt=1; attempt<=mount_limit; attempt++)); do
+    if mount /srv/efs; then
+        if ! mountpoint -q /srv/efs; then
+            echo "EFS mount not verified: $fs_id at /srv/efs" >&2
+            exit 1
+        fi
+        echo "EFS mounted: $fs_id at /srv/efs (attempt $attempt)"
+        break
+    fi
+    if (( attempt == mount_limit )); then
+        echo "EFS mount failed: $fs_id at /srv/efs after $attempt attempts" >&2
+        exit 1
+    fi
+    sleep 10
+done
+
 useradd --system --uid 3106 --no-create-home --shell /sbin/nologin efsweb
 mkdir -p /srv/efs/images
 chown 3106 /srv/efs/images
