@@ -1,0 +1,8 @@
+22110106 | 944179670779 us-east-1 2026-12-22T16:16:59+07:00 after-b | ALB Healthy 2/2
+A i-0f51d6fa7887d12ac ip-10-42-1-19.ec2.internal boot_id 8cfeb827-2fe8-43ef-b4d4-ffee183f5372
+fs-0b01a92f0b88afc04:/ /srv/efs efs _netdev,tls,noresvport 0 0 | /srv/efs 127.0.0.1:/ nfs4 | active ok
+B i-0e3bcfbc04b906122 ip-10-42-2-205.ec2.internal boot_id 9fa9ee73-5ae4-40ee-b87d-b8c9c9eaaa53
+fs-0b01a92f0b88afc04:/ /srv/efs efs _netdev,tls,noresvport 0 0 | /srv/efs 127.0.0.1:/ nfs4 | active ok
+GET ip-10-42-2-205.ec2.internal 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460 MATCH
+GET ip-10-42-1-19.ec2.internal 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460 MATCH
+PASS after-b /home/cloudshell-user/efs-trial-20261222-161017/after-b.json

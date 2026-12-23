@@ -4,6 +4,12 @@ Thiết kế đề xuất cho AWS Learner Lab ở us-east-1. Nền mạng nằm 
 
 [Xem sơ đồ kiến trúc](architecture.md)
 
+## Tuần 3
+
+[Kết quả reboot và số liệu CloudWatch](evidence/week-3/README.md) · [Cách chạy lại phép thử](week-3-reboot.md)
+
+Ngày 22/12, hai máy tự gắn lại EFS sau khi khởi động lại lần lượt. Cả sáu lượt đọc qua ALB đều trả về ảnh có SHA-256 trùng với bản gốc. Nhật ký từng máy và số liệu CloudWatch được đối chiếu ngày 23/12.
+
 Mỗi subnet có route nội bộ của VPC và dùng chung route mặc định qua Internet Gateway. VPC bật DNS support và DNS hostnames. Subnet không tự cấp IPv4 công cộng. Ở tuần 2, với thiết kế này, chọn cấp public IPv4 cho hai EC2 khi launch để tải gói và kết nối Systems Manager qua HTTPS nếu instance profile của lab cho phép. Mount target dùng IP riêng. Giao diện ứng dụng chỉ nhận lưu lượng từ ALB.
 
 | Security group | Inbound | Mục đích |
@@ -27,4 +33,4 @@ Template giữ outbound mặc định của AWS. Nhờ đó web có đường ra
 
 Nếu gặp lỗi, xem `/var/log/cloud-init-output.log` trên từng máy. Dòng `EFS DNS timeout` báo chưa phân giải được tên, `EFS mount failed` báo hết lượt gắn ổ. Nếu lệnh mount thành công nhưng `mountpoint` chưa xác nhận được `/srv/efs`, script dừng với `EFS mount not verified` để tránh ghi vào ổ cục bộ.
 
-Chạy `python3 -m unittest -v test_cluster.TestBootstrap` với Bash để mô phỏng các tình huống trên. Bài thử dùng lệnh giả lập, chưa kiểm chứng việc tự gắn lại sau reboot trên EC2. Khi dựng cụm, cần tạo lại template bằng `python3 build.py > cluster.json` theo [hướng dẫn triển khai](week-2.md).
+Chạy `python3 -m unittest -v test_cluster.TestBootstrap` với Bash để mô phỏng các tình huống trên. Kết quả kiểm tra tự gắn lại trên EC2 thật nằm trong [nhật ký ngày 22/12](evidence/week-3/README.md). Khi dựng cụm, cần tạo lại template bằng `python3 build.py > cluster.json` theo [hướng dẫn triển khai](week-2.md).

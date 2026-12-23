@@ -1,0 +1,22 @@
+[
+    {
+        "OutputKey": "NodeA",
+        "OutputValue": "i-0f51d6fa7887d12ac"
+    },
+    {
+        "OutputKey": "FileSystem",
+        "OutputValue": "fs-0b01a92f0b88afc04"
+    },
+    {
+        "OutputKey": "WebURL",
+        "OutputValue": "http://efs-we-Balan-NeYCAB3fH6xh-701327318.us-east-1.elb.amazonaws.com/"
+    },
+    {
+        "OutputKey": "Targets",
+        "OutputValue": "arn:aws:elasticloadbalancing:us-east-1:944179670779:targetgroup/efs-we-WebTa-1NVOS3KHMP2K/02e8b2338477a111"
+    },
+    {
+        "OutputKey": "NodeB",
+        "OutputValue": "i-0e3bcfbc04b906122"
+    }
+]

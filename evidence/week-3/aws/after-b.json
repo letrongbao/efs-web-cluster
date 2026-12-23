@@ -1,0 +1,35 @@
+{
+  "phase": "after-b",
+  "time": "2026-12-22T16:16:59+07:00",
+  "account": "944179670779",
+  "region": "us-east-1",
+  "stack_id": "arn:aws:cloudformation:us-east-1:944179670779:stack/efs-web-cluster/78ec2290-fde7-11f1-863c-0afff649102f",
+  "instances": {
+    "A": "i-0f51d6fa7887d12ac",
+    "B": "i-0e3bcfbc04b906122"
+  },
+  "efs": "fs-0b01a92f0b88afc04",
+  "nodes": {
+    "A": {
+      "host": "ip-10-42-1-19.ec2.internal",
+      "boot": "8cfeb827-2fe8-43ef-b4d4-ffee183f5372",
+      "fstab": "fs-0b01a92f0b88afc04:/ /srv/efs efs _netdev,tls,noresvport 0 0",
+      "mount": "/srv/efs 127.0.0.1:/ nfs4",
+      "service": "active",
+      "health": "ok"
+    },
+    "B": {
+      "host": "ip-10-42-2-205.ec2.internal",
+      "boot": "9fa9ee73-5ae4-40ee-b87d-b8c9c9eaaa53",
+      "fstab": "fs-0b01a92f0b88afc04:/ /srv/efs efs _netdev,tls,noresvport 0 0",
+      "mount": "/srv/efs 127.0.0.1:/ nfs4",
+      "service": "active",
+      "health": "ok"
+    }
+  },
+  "sha256": "431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460",
+  "healthy": [
+    "i-0e3bcfbc04b906122",
+    "i-0f51d6fa7887d12ac"
+  ]
+}

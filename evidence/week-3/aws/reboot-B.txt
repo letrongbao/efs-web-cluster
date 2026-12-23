@@ -1,0 +1,11 @@
+2026-12-22T16:15:56+07:00 | Reboot only NodeB i-0e3bcfbc04b906122 | efs-web-cluster
+EC2 API accepted reboot at 2026-12-22T16:15:57+07:00
+2026-12-22T16:15:57+07:00 | i-0f51d6fa7887d12ac 8080 healthy None i-0e3bcfbc04b906122 8080 healthy None
+2026-12-22T16:16:02+07:00 | i-0f51d6fa7887d12ac 8080 healthy None i-0e3bcfbc04b906122 8080 healthy None
+2026-12-22T16:16:06+07:00 | i-0f51d6fa7887d12ac 8080 healthy None i-0e3bcfbc04b906122 8080 healthy None
+2026-12-22T16:16:11+07:00 | i-0f51d6fa7887d12ac 8080 healthy None i-0e3bcfbc04b906122 8080 healthy None
+2026-12-22T16:16:16+07:00 | i-0f51d6fa7887d12ac 8080 healthy None i-0e3bcfbc04b906122 8080 healthy None
+2026-12-22T16:16:21+07:00 | i-0f51d6fa7887d12ac 8080 healthy None i-0e3bcfbc04b906122 8080 unhealthy Target.FailedHealthChecks
+2026-12-22T16:16:26+07:00 | i-0f51d6fa7887d12ac 8080 healthy None i-0e3bcfbc04b906122 8080 unhealthy Target.FailedHealthChecks
+2026-12-22T16:16:31+07:00 | i-0f51d6fa7887d12ac 8080 healthy None i-0e3bcfbc04b906122 8080 unhealthy Target.FailedHealthChecks
+2026-12-22T16:16:35+07:00 | i-0f51d6fa7887d12ac 8080 healthy None i-0e3bcfbc04b906122 8080 unhealthy Target.FailedHealthChecks

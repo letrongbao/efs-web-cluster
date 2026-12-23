@@ -1,0 +1,14 @@
+ip-10-42-1-19.ec2.internal
+2026-12-22T09:15:33+00:00
+8cfeb827-2fe8-43ef-b4d4-ffee183f5372
+EFS DNS ready: fs-0b01a92f0b88afc04.efs.us-east-1.amazonaws.com (attempt 1)
+EFS mounted: fs-0b01a92f0b88afc04 at /srv/efs (attempt 1)
+2026-12-22T09:15:03+0000 ip-10-42-1-19.ec2.internal systemd[1]: Mounting srv-efs.mount - /srv/efs...
+2026-12-22T09:15:05+0000 ip-10-42-1-19.ec2.internal systemd[1]: Mounted srv-efs.mount - /srv/efs.
+2026-12-22T09:15:05+0000 ip-10-42-1-19.ec2.internal systemd[1]: Started efsweb.service.
+2026-12-22T09:15:15+0000 ip-10-42-1-19.ec2.internal python3[1983]: 10.42.1.46 - - [22/Dec/2026 09:15:15] "GET /health HTTP/1.1" 200 -
+2026-12-22T09:15:17+0000 ip-10-42-1-19.ec2.internal python3[1983]: 10.42.2.163 - - [22/Dec/2026 09:15:17] "GET /health HTTP/1.1" 200 -
+2026-12-22T09:15:30+0000 ip-10-42-1-19.ec2.internal python3[1983]: 10.42.1.46 - - [22/Dec/2026 09:15:30] "GET /health HTTP/1.1" 200 -
+2026-12-22T09:15:32+0000 ip-10-42-1-19.ec2.internal python3[1983]: 10.42.2.163 - - [22/Dec/2026 09:15:32] "GET /health HTTP/1.1" 200 -
+/srv/efs 127.0.0.1:/ nfs4
+active
