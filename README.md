@@ -4,6 +4,10 @@ Thiết kế đề xuất cho AWS Learner Lab ở us-east-1. Nền mạng nằm 
 
 [Xem sơ đồ kiến trúc](architecture.md)
 
+## Tuần 4 · Ngày 28/12
+
+Ở commit `a81428d`, `test_cluster.py` có 10 kiểm thử. Sau khi bổ sung 6 kiểm thử trong `test_reboot.py`, cả hai tệp chạy chung đạt 16/16 tại `908c60e`. [Xem cách chạy, nhật ký và ảnh xác nhận xóa cụm ngày 23/12](evidence/week-4/README.md).
+
 ## Tuần 3
 
 [Kết quả reboot và số liệu CloudWatch](evidence/week-3/README.md) · [Cách chạy lại phép thử](week-3-reboot.md)

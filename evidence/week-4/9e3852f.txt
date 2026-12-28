@@ -1,0 +1,14 @@
+test_cannot_skip_a_or_replace_storage (test_reboot.TestReboot.test_cannot_skip_a_or_replace_storage) ... ok
+test_corrupt_bytes_fail_even_with_correct_header (test_reboot.TestReboot.test_corrupt_bytes_fail_even_with_correct_header) ... ok
+test_reads_original_from_both_without_upload (test_reboot.TestReboot.test_reads_original_from_both_without_upload) ... ok
+test_requires_only_expected_boot_to_change (test_reboot.TestReboot.test_requires_only_expected_boot_to_change) ... ok
+test_rolling_reboot (test_reboot.TestReboot.test_rolling_reboot) ... ok
+test_same_node_cannot_pass (test_reboot.TestReboot.test_same_node_cannot_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK
+GET A 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460 MATCH
+GET B 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460 MATCH
+GET A 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460 MATCH

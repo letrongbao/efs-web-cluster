@@ -1,0 +1,36 @@
+test_dns_and_mount_have_separate_retries (test_cluster.TestBootstrap.test_dns_and_mount_have_separate_retries) ... ok
+test_dns_timeout_skips_mount (test_cluster.TestBootstrap.test_dns_timeout_skips_mount) ... ok
+test_mount_failure_after_dns_ready (test_cluster.TestBootstrap.test_mount_failure_after_dns_ready) ... ok
+test_ready_immediately (test_cluster.TestBootstrap.test_ready_immediately) ... ok
+test_template_payload (test_cluster.TestBootstrap.test_template_payload) ... ok
+test_unverified_mount_stops_bootstrap (test_cluster.TestBootstrap.test_unverified_mount_stops_bootstrap) ... ok
+test_cross_read (test_cluster.TestCluster.test_cross_read) ... 127.0.0.1 - - [28/Dec/2026 09:51:51] "POST /images HTTP/1.1" 201 -
+127.0.0.1 - - [28/Dec/2026 09:51:51] "GET /images/431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460.png HTTP/1.1" 200 -
+127.0.0.1 - - [28/Dec/2026 09:51:51] "POST /images HTTP/1.1" 201 -
+127.0.0.1 - - [28/Dec/2026 09:51:51] "GET /images/431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460.png HTTP/1.1" 200 -
+ok
+test_rejects_invalid_requests (test_cluster.TestCluster.test_rejects_invalid_requests) ... 127.0.0.1 - - [28/Dec/2026 09:51:51] code 415, message Unsupported Media Type
+127.0.0.1 - - [28/Dec/2026 09:51:51] "POST /images HTTP/1.1" 415 -
+127.0.0.1 - - [28/Dec/2026 09:51:51] code 404, message Not Found
+127.0.0.1 - - [28/Dec/2026 09:51:51] "GET /images/../../app.py HTTP/1.1" 404 -
+127.0.0.1 - - [28/Dec/2026 09:51:51] code 413, message Content Too Large
+127.0.0.1 - - [28/Dec/2026 09:51:51] "POST /images HTTP/1.1" 413 -
+ok
+test_single_node_is_not_a_pass (test_cluster.TestCluster.test_single_node_is_not_a_pass) ... 127.0.0.1 - - [28/Dec/2026 09:51:52] "POST /images HTTP/1.1" 201 -
+127.0.0.1 - - [28/Dec/2026 09:51:52] "GET /images/431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460.png HTTP/1.1" 200 -
+ok
+test_storage_unavailable (test_cluster.TestCluster.test_storage_unavailable) ... 127.0.0.1 - - [28/Dec/2026 09:51:52] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [28/Dec/2026 09:51:52] "GET /health HTTP/1.1" 503 -
+127.0.0.1 - - [28/Dec/2026 09:51:52] code 503, message Service Unavailable
+127.0.0.1 - - [28/Dec/2026 09:51:52] "POST /images HTTP/1.1" 503 -
+ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.066s
+
+OK
+Write: local-A 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460.png
+Read: local-B 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460 MATCH
+Write: local-B 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460.png
+Read: local-A 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460 MATCH
+Write: local-A 431ced6916a2a21a156e38701afe55bbd7f88969fbbfc56d7fe099d47f265460.png
