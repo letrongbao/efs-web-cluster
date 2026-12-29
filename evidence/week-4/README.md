@@ -1,6 +1,10 @@
-# Tuần 4 · Đối chiếu kết quả tuần 3
+# Tuần 4 · Cụm web dùng chung Amazon EFS
 
-Lê Trọng Bảo · 22110106 · 28/12/2026 · AWS Learner Lab · `us-east-1`
+Lê Trọng Bảo · 22110106 · AWS Learner Lab · `us-east-1`
+
+**29/12/2026** · [Thử tải và đọc ảnh khi EC2 A dừng, sau đó bật A để đọc chéo](failover/README.md)
+
+**28/12/2026** · Đối chiếu kết quả tuần 3
 
 ## Số kiểm thử theo từng phiên bản
 

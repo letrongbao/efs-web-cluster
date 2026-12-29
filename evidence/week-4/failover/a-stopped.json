@@ -1,0 +1,43 @@
+{
+  "identity": {
+    "stack": "arn:aws:cloudformation:us-east-1:944179670779:stack/efs-web-cluster/f0e52b00-0334-11f2-9ae0-12ffcd982a93",
+    "efs": "fs-0c88ab7f016145c2e",
+    "instances": {
+      "A": "i-09b0f437a708b60e7",
+      "B": "i-0a06dec414e6f3a19"
+    }
+  },
+  "phase": "a-stopped",
+  "start": {
+    "time": "2026-12-29T03:28:30+00:00",
+    "instances": {
+      "i-0a06dec414e6f3a19": "running",
+      "i-09b0f437a708b60e7": "stopped"
+    },
+    "targets": {
+      "i-09b0f437a708b60e7": "unused",
+      "i-0a06dec414e6f3a19": "healthy"
+    }
+  },
+  "nodes": {
+    "B": {
+      "host": "ip-10-42-2-154.ec2.internal",
+      "boot": "f3ed7083-0ca6-4f86-96ec-591ad3c98d9f",
+      "fstab": "fs-0c88ab7f016145c2e:/ /srv/efs efs _netdev,tls,noresvport 0 0",
+      "mount": "/srv/efs 127.0.0.1:/ nfs4",
+      "service": "active",
+      "health": "ok"
+    }
+  },
+  "end": {
+    "time": "2026-12-29T03:28:32+00:00",
+    "instances": {
+      "i-0a06dec414e6f3a19": "running",
+      "i-09b0f437a708b60e7": "stopped"
+    },
+    "targets": {
+      "i-09b0f437a708b60e7": "unused",
+      "i-0a06dec414e6f3a19": "healthy"
+    }
+  }
+}

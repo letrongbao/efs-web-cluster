@@ -1,0 +1,8 @@
+2026-12-29 03:27:37.448965+00:00 arn:aws:cloudformation:us-east-1:944179670779:stack/efs-web-cluster/f0e52b00-0334-11f2-9ae0-12ffcd982a93 CREATE_COMPLETE
+FileSystem fs-0c88ab7f016145c2e
+NodeA i-09b0f437a708b60e7
+NodeB i-0a06dec414e6f3a19
+i-09b0f437a708b60e7 {'State': 'healthy'}
+i-0a06dec414e6f3a19 {'State': 'healthy'}
+i-0a06dec414e6f3a19 Online Amazon Linux 2023
+i-09b0f437a708b60e7 Online Amazon Linux 2023
