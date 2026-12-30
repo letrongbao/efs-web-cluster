@@ -2,6 +2,8 @@
 
 Lê Trọng Bảo · 22110106 · AWS Learner Lab · `us-east-1`
 
+**30/12/2026** · [Đối chiếu chi phí theo dịch vụ, kiểm tra tag và tài nguyên còn lại](cost/README.md)
+
 **29/12/2026** · [Thử tải và đọc ảnh khi EC2 A dừng, sau đó bật A để đọc chéo](failover/README.md)
 
 **28/12/2026** · Đối chiếu kết quả tuần 3
@@ -20,7 +22,7 @@ Ngày 28/12, em chạy lại từng phần trên AWS CloudShell với Python 3.1
 
 Trong `test_cluster.py` có 6 kiểm thử khởi động và gắn EFS, 4 kiểm thử ứng dụng. Các mã 415, 404 và 413 cùng nằm trong một hàm `test_rejects_invalid_requests`. Hàm `test_storage_unavailable` kiểm tra mã 503 khi ứng dụng mất kết nối với thư mục lưu trữ.
 
-Các kiểm thử này dùng máy chủ HTTP cục bộ và mô phỏng thao tác gắn ổ, khởi động lại máy. Việc tải và đọc ảnh qua ALB khi một EC2 ngừng phục vụ cần được thử riêng trên cụm thật.
+Các kiểm thử này dùng máy chủ HTTP cục bộ và mô phỏng thao tác gắn ổ, khởi động lại máy. Ngày 29/12, em đã [thử riêng trên cụm thật](failover/README.md) khi một EC2 ngừng phục vụ.
 
 ### Cách chạy lại
 

@@ -1,10 +1,12 @@
 # Cụm web dùng chung Amazon EFS
 
-Thiết kế đề xuất cho AWS Learner Lab ở us-east-1. Nền mạng nằm trong [network.json](network.json). Sơ đồ thể hiện cả các thành phần ứng dụng dự kiến ở tuần 2.
+Hai máy EC2 chạy Amazon Linux 2023 ở hai vùng sẵn sàng trong AWS Learner Lab, us-east-1. Cả hai dùng chung mã Python và ảnh trên EFS. ALB chuyển yêu cầu đến máy web đang phục vụ.
 
-[Xem sơ đồ kiến trúc](architecture.md)
+[Sơ đồ PDF](architecture.pdf) · [Sơ đồ Mermaid](architecture.md) · [Dựng và thử cụm](week-2.md) · [Dọn tài nguyên](#dọn-tài-nguyên)
 
 ## Tuần 4
+
+Ngày 30/12, em đối chiếu ba bản xuất Cost Explorer với lịch sử CloudFormation. ELB và VPC chiếm 85,12% chi phí tài khoản trong kỳ. [Bảng chi phí, giới hạn khi lọc theo tag và cách kiểm tra lại](evidence/week-4/cost/README.md).
 
 Ngày 29/12, khi EC2 A đã dừng, B vẫn đọc được ảnh cũ và lưu được ảnh mới qua ALB. Sau khi bật lại, A đọc đúng ảnh B vừa lưu trên EFS. [Xem ba lần kiểm tra và cách xử lý lỗi DNS trên B](evidence/week-4/failover/README.md).
 
@@ -16,7 +18,9 @@ Ngày 29/12, khi EC2 A đã dừng, B vẫn đọc được ảnh cũ và lưu �
 
 Ngày 22/12, hai máy tự gắn lại EFS sau khi khởi động lại lần lượt. Cả sáu lượt đọc qua ALB đều trả về ảnh có SHA-256 trùng với bản gốc. Nhật ký từng máy và số liệu CloudWatch được đối chiếu ngày 23/12.
 
-Mỗi subnet có route nội bộ của VPC và dùng chung route mặc định qua Internet Gateway. VPC bật DNS support và DNS hostnames. Subnet không tự cấp IPv4 công cộng. Ở tuần 2, với thiết kế này, chọn cấp public IPv4 cho hai EC2 khi launch để tải gói và kết nối Systems Manager qua HTTPS nếu instance profile của lab cho phép. Mount target dùng IP riêng. Giao diện ứng dụng chỉ nhận lưu lượng từ ALB.
+## Cấu hình mạng
+
+Mỗi subnet có route nội bộ của VPC và dùng chung route mặc định qua Internet Gateway. VPC bật DNS support và DNS hostnames. Subnet không tự cấp IPv4 công cộng. Template ứng dụng cấp IPv4 công cộng cho từng EC2 khi khởi chạy để tải gói và kết nối Systems Manager qua HTTPS. Listener của ALB chỉ chuyển tiếp yêu cầu từ Client /32 và trả 403 cho địa chỉ khác. Mount target dùng IP riêng. Giao diện ứng dụng chỉ nhận lưu lượng từ ALB.
 
 | Security group | Inbound | Mục đích |
 |---|---|---|
@@ -40,3 +44,9 @@ Template giữ outbound mặc định của AWS. Nhờ đó web có đường ra
 Nếu gặp lỗi, xem `/var/log/cloud-init-output.log` trên từng máy. Dòng `EFS DNS timeout` báo chưa phân giải được tên, `EFS mount failed` báo hết lượt gắn ổ. Nếu lệnh mount thành công nhưng `mountpoint` chưa xác nhận được `/srv/efs`, script dừng với `EFS mount not verified` để tránh ghi vào ổ cục bộ.
 
 Chạy `python3 -m unittest -v test_cluster.TestBootstrap` với Bash để mô phỏng các tình huống trên. Kết quả kiểm tra tự gắn lại trên EC2 thật nằm trong [nhật ký ngày 22/12](evidence/week-3/README.md). Khi dựng cụm, cần tạo lại template bằng `python3 build.py > cluster.json` theo [hướng dẫn triển khai](week-2.md).
+
+## Dọn tài nguyên
+
+1. Trước khi kết thúc lab, lưu ảnh, nhật ký và sao lưu tệp cần giữ trên EFS. Đối chiếu tài khoản, Region, ARN, tag và Outputs của đúng lần dựng. Xóa stack ứng dụng sẽ xóa cả dữ liệu EFS trong template này.
+2. Khi đã xác nhận phạm vi, trong CloudFormation chọn đúng `efs-web-cluster` rồi chọn Delete. Theo dõi Events bằng ARN đã lưu đến khi có `DELETE_COMPLETE`. Chụp lại kết quả và kiểm tra EC2, ALB, mount target, EFS, ổ đĩa và địa chỉ còn lại. Nếu có `DELETE_FAILED`, xem sự kiện của tài nguyên bị vướng trước khi làm tiếp.
+3. Chỉ dọn `efs-web-network` sau buổi demo cuối khi không còn phụ thuộc và đã xác nhận không cần dùng lại. Kiểm tra riêng trạng thái xóa của mạng. Chọn End Lab và chờ Terminated. Đối chiếu lại Cost Explorer khi có số liệu mới.
